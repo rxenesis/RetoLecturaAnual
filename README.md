@@ -1,11 +1,14 @@
 # Reto Lectura Anual
 
-Generador de calendarios de lectura bíblica mensuales y anuales, con planes y estilos configurables mediante JSON.
+**3.0.0 — Dandelion Dawn**
 
-**Versión del proyecto:** 3.0.0 RC — Dandelion Dawn.  
+Generador de calendarios de lectura bíblica mensuales y anuales, con planes y estilos configurables mediante JSON. Su propósito es facilitar la planificación y el seguimiento de la lectura de las Escrituras.
+
 **Referencia bíblica:** Reina-Valera 1960.  
-**Fecha oficial de lanzamiento:** 05/Diciembre/2026.  
-**Estado:** candidata; compilación y validación final pendientes.
+**Fecha prevista de lanzamiento:** 5 de diciembre de 2026.  
+**Estado:** Release Candidate.
+
+[Versiones y descargas](https://github.com/rxenesis/RetoLecturaAnual/releases) · [Repositorio de datos](https://github.com/rxenesis/RetoLecturaAnual-Data) · [Historial de cambios](CHANGELOG.md) · [Hoja de ruta](ROADMAP.md)
 
 ## 1. Características
 
@@ -16,32 +19,26 @@ Generador de calendarios de lectura bíblica mensuales y anuales, con planes y e
 - Exportación PNG, WebP y PDF mensual o anual; empaquetado ZIP opcional.
 - Interfaz gráfica Tkinter/ttk y CLI, directorio de salida configurable y pruebas automatizadas.
 
-## 2. Requisitos e instalación
+## 2. Descarga e instalación
 
-Entorno validado en V2.5.6: Windows 11, Python 3.15.2. El entorno anterior (V2.5.5) se validó con Python 3.14.10. El motor utiliza Pillow para imágenes y ReportLab para PDF; pypdf se utiliza en las pruebas. `unittest` pertenece a la biblioteca estándar. Se requieren fuentes TrueType (Arial o DejaVu Sans, o fuentes configuradas en `config/estilo.json`).
+Las distribuciones para Windows se publicarán en [GitHub Releases](https://github.com/rxenesis/RetoLecturaAnual/releases) cuando concluya la validación final.
 
-Desde PowerShell, en la raíz del proyecto:
+| Modalidad | Distribución |
+|---|---|
+| Onefile | Ejecutable único. |
+| Onedir | Carpeta completa con el ejecutable y sus dependencias. |
 
-```powershell
-py -3.15 -m venv .venv
-.\.venv\Scripts\Activate.ps1
-python -m pip install -r requirements.txt
-python -m pip check
-```
+Ambas modalidades están diseñadas para funcionar sin instalar Python por separado. Coloca la aplicación en una carpeta con permisos de escritura. En el modo onedir, conserva todos los archivos de la distribución juntos.
 
-Para desarrollo y pruebas, ejecutar además `python -m pip install -r requirements-dev.txt`. La instalación limpia se validó en V2.5.5 con Python 3.14.10. En V2.5.6 se reconstruyó el entorno virtual con Python 3.15.2, pip 26.3 y las mismas dependencias directas. Las dependencias directas están fijadas; las transitivas no están completamente fijadas.
+Los recursos iniciales se copian junto al ejecutable cuando faltan. Las preferencias y los calendarios se guardan localmente.
 
-## 3. Uso básico
+## 3. Uso de la aplicación
 
-Interfaz gráfica: `python interfaz.py`. Requiere Tcl/Tk disponible (`python -m tkinter`); no añade dependencias pip. Selecciona los parámetros y pulsa Generar calendario. La generación se ejecuta en un hilo secundario; espera a que termine antes de cerrar. Tras finalizar, cierra el aviso y utiliza Abrir directorio de salida. La CLI sigue disponible con los comandos siguientes.
+Abre la aplicación, selecciona el plan, año, mes o generación anual, estilo y formatos de salida. Para el plan bienal, selecciona también el bloque de lectura.
 
-```powershell
-python generar.py
-python generar.py --help
-python generar.py --version
-python generar.py --listar-planes
-python generar.py --listar-estilos
-```
+Utiliza la vista previa para revisar el calendario y pulsa **Generar calendario**. Espera a que termine la generación antes de cerrar la aplicación. Al finalizar, puedes abrir el directorio de salida desde la interfaz.
+
+La aplicación también dispone de una interfaz de línea de comandos (CLI).
 
 ## 4. Planes de lectura
 
@@ -61,7 +58,66 @@ Los planes se almacenan en `data/`. El año calendario y el bloque de lectura so
 
 La configuración base reside en `config/estilo.json`; los estilos alternativos complementan esta configuración desde `config/estilos/`.
 
-## 6. Parámetros CLI
+## 6. Exportación
+
+La resolución gráfica predeterminada es 1920 × 1357 píxeles. PNG conserva los píxeles sin pérdida; WebP utiliza compresión con pérdida en la configuración predeterminada. PDF admite A4 y Carta en orientación horizontal.
+
+Configuración de exportación predeterminada (`config/exportacion.json`):
+
+```json
+{
+  "png": {"dpi": 232, "optimize": false},
+  "webp": {"quality": 90, "lossless": false, "method": 2},
+  "pdf": {"papel": "A4", "margen_mm": 0}
+}
+```
+
+Una exportación anual completa genera 12 PNG, 12 WebP y un PDF de 12 páginas. Con `--zip` se añade un paquete con 25 entradas, organizadas en `png/`, `webp/` y `pdf/`. El empaquetado utiliza `ZIP_DEFLATED`.
+
+## 7. Actualización de datos
+
+El menú Datos permite buscar e instalar actualizaciones y activar la consulta al iniciar (opcional). El origen se configura en `config/actualizacion.json`. Los JSON incluidos permiten trabajar sin conexión. El actualizador compara SHA-256 y valida el conjunto candidato antes de instalar cambios; conserva los planes locales retirados del catálogo remoto.
+
+```powershell
+python -m src.actualizador
+python -m src.actualizador --aplicar
+```
+
+La primera orden consulta sin instalar; la segunda aplica cambios. Evitar ejecutar actualizaciones desde procesos simultáneos. El [repositorio de datos](https://github.com/rxenesis/RetoLecturaAnual-Data) mantiene un versionado independiente del programa. Versión inicial de datos: 1.0.0.
+
+## 8. Instalación desde código fuente
+
+Entorno objetivo: Windows 10 u 11. Requisito de Python documentado: 3.14.10 o posterior; entorno de desarrollo: Python 3.15.2. La compatibilidad con la versión mínima en esta edición está pendiente de confirmación. El motor utiliza Pillow para imágenes y ReportLab para PDF; pypdf se utiliza en las pruebas. `unittest` pertenece a la biblioteca estándar. Se requieren fuentes TrueType (Arial o DejaVu Sans, o fuentes configuradas en `config/estilo.json`).
+
+Desde PowerShell, en la raíz del proyecto:
+
+```powershell
+git clone https://github.com/rxenesis/RetoLecturaAnual.git
+cd RetoLecturaAnual
+python -m venv .venv
+.\.venv\Scripts\Activate.ps1
+python -m pip install -r requirements.txt
+python -m pip check
+```
+
+Para desarrollo y pruebas, ejecutar además `python -m pip install -r requirements-dev.txt`. Las dependencias directas están fijadas; las transitivas no están completamente fijadas.
+
+
+Para iniciar la interfaz gráfica: `python interfaz.py`. Comprueba la disponibilidad de Tcl/Tk con `python -m tkinter`.
+
+## 9. Interfaz de línea de comandos
+
+```powershell
+python generar.py
+python generar.py --help
+python generar.py --version
+python generar.py --listar-planes
+python generar.py --listar-estilos
+```
+
+
+### Parámetros
+
 
 | Parámetro | Descripción | Predeterminado |
 |---|---|---|
@@ -81,7 +137,9 @@ La configuración base reside en `config/estilo.json`; los estilos alternativos 
 
 `--todo` y `--mes` son incompatibles. La CLI tampoco combina `--no-todo` con `--mes`. Los valores predeterminados se leen de `config/general.json`; los argumentos explícitos tienen prioridad. Un mes explícito en la API selecciona generación mensual. Las rutas relativas de `--salida` se interpretan desde el directorio de trabajo actual.
 
-## 7. Ejemplos
+
+### Ejemplos
+
 
 ```powershell
 # Mensual
@@ -108,27 +166,7 @@ python generar.py --plan tematico --anio 2027 --todo --formato todos --zip
 python generar.py --anio 2027 --mes 1 --salida "Mis calendarios"
 ```
 
-## 8. Exportación
-
-La resolución gráfica predeterminada es 1920 × 1357 píxeles. PNG conserva los píxeles sin pérdida; WebP utiliza compresión con pérdida en la configuración predeterminada. PDF admite A4 y Carta en orientación horizontal.
-
-Configuración vigente de V2.6.0 (`config/exportacion.json`):
-
-```json
-{
-  "png": {"dpi": 232, "optimize": false},
-  "webp": {"quality": 90, "lossless": false, "method": 2},
-  "pdf": {"papel": "A4", "margen_mm": 0}
-}
-```
-
-Una exportación anual completa genera 12 PNG, 12 WebP y un PDF de 12 páginas. Con `--zip` se añade un paquete con 25 entradas, organizadas en `png/`, `webp/` y `pdf/`. Se conserva `ZIP_DEFLATED` y las correcciones ZIP incorporadas durante V2.5.4.
-
-### Optimización WebP en V2.5.5
-
-Cambio autorizado: método 6 → 2, calidad 90 y `lossless=false` sin cambios. Según los registros de F7.3.4, la mediana de las variaciones por estilo fue −68.60 % en tiempo de codificación y +4.32 % en tamaño. Estos resultados no representan el tiempo total del generador ni demuestran equivalencia visual. La regresión local de V2.5.5 y su instalación limpia fueron aprobadas según los registros compartidos.
-
-## 9. Estructura del proyecto
+## 10. Estructura del proyecto
 
 ```text
 RetoLecturaAnual/
@@ -144,6 +182,7 @@ RetoLecturaAnual/
 ├── requirements-dev.txt
 ├── requirements-build.txt
 ├── assets/
+│   └── icono.ico
 ├── config/
 │   ├── actualizacion.json
 │   ├── general.json
@@ -187,10 +226,10 @@ RetoLecturaAnual/
 │   ├── test_motor.py
 │   ├── test_exportacion.py
 │   └── test_referencias.py
-└── output/
+└── output/  # Generado localmente
 ```
 
-## 10. Arquitectura
+## 11. Arquitectura y API
 
 | Módulo | Responsabilidad |
 |---|---|
@@ -204,6 +243,7 @@ RetoLecturaAnual/
 | actualizador.py | Sincronización de datos |
 | inicializacion.py | Preparación de recursos locales |
 | src/gui/acerca.py | Diálogo Acerca de |
+| src/gui/preferencias.py | Preferencias locales de la interfaz |
 | constantes.py | Nombres de meses y días |
 | calendario.py | Planes, fechas y bloques |
 | referencias.py | Referencias bíblicas |
@@ -226,7 +266,7 @@ print(resultado.archivos)
 
 `generar` acepta un callback `notificar` para eventos. La API es síncrona y comunica errores mediante excepciones. Los archivos ya generados pueden permanecer si falla una operación posterior. Los catálogos se descubren desde JSON; `--help` y `--version` no requieren consultarlos.
 
-## 11. Pruebas
+## 12. Pruebas
 
 ```powershell
 python -m unittest discover -s tests -v
@@ -234,53 +274,32 @@ python -m pip check
 python generar.py --version
 ```
 
-Registros locales del 3 de diciembre de 2026: V2.5.5, 32/32 pruebas aprobadas en 11.600 s; instalación limpia, 32/32 en 18.242 s y `pip check` sin incompatibilidades. V2.5.6-A: versión 2.5.6 y 7/7 pruebas CLI aprobadas en 0.847 s. Tras reconstruir el entorno con Python 3.15.2, V2.5.6 aprobó las 32 pruebas en 12.421 s; `pip check` informó que no había dependencias incompatibles y la CLI confirmó la versión 2.5.6.
+## 13. Compilación
 
-Registro local de V2.6-D4: 42/42 pruebas aprobadas en 9.169 s antes del cambio de identificador a 2.6.0.
-
-## 12. Limitaciones y estado
-
-- CLI, API interna y GUI implementadas; distribución V3.0.0 pendiente de validación final.
-- Apariencia dependiente de las fuentes disponibles.
-- Auditoría hermenéutica, literaria e histórica pospuesta.
-- Equivalencia visual M2-Q90 no demostrada; optimizaciones ZIP adicionales pospuestas.
-- Incidencia de codificación en captura PowerShell, causa no confirmada.
-- Compatibilidad fuera de Windows no validada.
-
-| Etapa | Estado |
-|---|---|
-| V2.5.1 | Cierre con auditoría pendiente |
-| V2.5.2 | Años bisiestos: cerrada |
-| V2.5.3 | Motor y CLI: cerrada |
-| V2.5.4 | Exportaciones: cerrada dentro del alcance acordado |
-| V2.5.5 | Documentación y dependencias: cerrada |
-| V2.5.6 | Consolidación estable: cerrada |
-| V2.6 | Arquitectura reutilizable: cierre de código |
-| V2.7 | GUI básica: implementada |
-| V2.8 | Experiencia de usuario: implementada |
-| V2.9 | Distribución autónoma: validada en 2.9.0 |
-| V2.9.1 | Sincronización validada desde código fuente |
-| V3.0 | Identidad y documentación consolidadas; compilación pendiente |
-
-Los calendarios generados se guardan en `output/`. El entorno virtual, las cachés y los resultados generados quedan fuera del control de versiones según `.gitignore`. Los respaldos y evidencias históricas se conservan fuera del proyecto activo. Git no registra carpetas vacías; se puede usar `.gitkeep` para conservarlas.
-
-No se ha definido una licencia de distribución.
-
-## Distribución V3.0.0
-
-En Windows, con el entorno virtual activo, instalar `requirements-build.txt` y ejecutar ` .\compilar.ps1 -Modo todos` (o `onedir` / `onefile`). Las salidas se crean en `dist-onedir-300` y `dist-onefile-300`, separadas de las compilaciones anteriores. El EXE incluye recursos iniciales y los copia junto al ejecutable cuando faltan. Usar una carpeta con permisos de escritura; las preferencias y calendarios quedan allí. No se reemplazan recursos existentes. El modo onedir requiere su carpeta completa; onefile puede distribuirse inicialmente como EXE solo. La versión 2.9.0 se probó en Windows; la compilación y validación de 3.0.0 están pendientes.
-
-## Actualización de datos
-
-El menú Datos permite buscar e instalar actualizaciones y activar la consulta al iniciar (opcional). El origen se configura en `config/actualizacion.json`. Los JSON incluidos permiten trabajar sin conexión. El actualizador compara SHA-256 y valida el conjunto candidato antes de instalar cambios; conserva los planes locales retirados del catálogo remoto.
+Con el entorno virtual activo en Windows:
 
 ```powershell
-python -m src.actualizador
-python -m src.actualizador --aplicar
+python -m pip install -r requirements-build.txt
+.\compilar.ps1 -Modo todos
 ```
 
-La primera orden consulta sin instalar; la segunda aplica cambios. Evitar ejecutar actualizaciones desde procesos simultáneos. Repositorio: https://github.com/rxenesis/RetoLecturaAnual-Data. Datos iniciales: 1.0.0.
+También se puede seleccionar `-Modo onedir` o `-Modo onefile`.
 
-## V3.0.0 — Dandelion Dawn
+Las salidas de esta versión se crean en `dist-onedir-300/` y `dist-onefile-300/`. No se reemplazan recursos locales existentes durante la inicialización de la aplicación. La validación definitiva de los ejecutables está pendiente.
 
-Ayuda → Acerca de (Ctrl+Alt+A) muestra la identidad y dedicatoria. Los metadatos están en `src/metadata.py`. Compilar con `./compilar.ps1 -Modo todos` en PowerShell: salidas `dist-onedir-300` y `dist-onefile-300`. Validación Windows pendiente.
+## 14. Documentación y soporte
+
+- [CHANGELOG.md](CHANGELOG.md): historial de cambios.
+- [ROADMAP.md](ROADMAP.md): planificación del desarrollo.
+- [Repositorio de datos](https://github.com/rxenesis/RetoLecturaAnual-Data): planes y estructura bíblica.
+
+Para informar de un problema, utiliza [GitHub Issues](https://github.com/rxenesis/RetoLecturaAnual/issues) si está habilitado e incluye la versión, los pasos para reproducirlo y el mensaje de error.
+
+## 15. Autoría y licencia
+
+Desarrollado por **Xenesis**.
+
+*Desarrollado para servir.*
+
+La licencia del proyecto y las condiciones de distribución de los recursos de terceros están pendientes de definición.
+
