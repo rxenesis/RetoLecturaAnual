@@ -1,0 +1,13 @@
+{
+  "colores": {
+    "encabezado": "#FFFFFF",
+    "blanco": "#000000",
+    "texto": "#000000",
+    "secundario": "#333333",
+    "dias_semana": "#FFFFFF",
+    "fuera_mes": "#F8F8F8",
+    "lineas": "#AAAAAA",
+    "inactivo": "#777777",
+    "acento": "#000000"
+  }
+}

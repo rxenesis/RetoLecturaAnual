@@ -1,0 +1,14 @@
+{
+    "version_esquema": 1,
+    "predeterminados": {
+        "plan": "tradicional",
+        "anio": null,
+        "mes": null,
+        "anio_lectura": 1,
+        "estilo": "azul",
+        "formatos": ["png"],
+        "anual": false,
+        "zip": false,
+        "salida": "output"
+    }
+}

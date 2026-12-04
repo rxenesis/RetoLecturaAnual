@@ -1,0 +1,7 @@
+# RetoLecturaAnual 3.0.0
+# Dependencias de desarrollo y pruebas
+# Entorno validado: Python 3.15.2
+
+-r requirements.txt
+
+pypdf==6.21.4

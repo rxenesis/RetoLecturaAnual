@@ -1,0 +1,15 @@
+"""Identidad oficial de RetoLecturaAnual."""
+APPNAME = "RetoLecturaAnual"
+VERSION = "3.0.0"
+CODENAME = "Dandelion Dawn"
+AUTHOR = "Refugio De la Torre"
+RELEASE_DATE = "05/Diciembre/2026"
+DEDICATION = (
+    "Que cada página sea una semilla, \n"
+    "cada lectura una oportunidad \n"
+    "y cada amanecer una razón \n"
+    "para seguir creciendo en la fe.\n\n"
+    "A mi pequeño diente de león, \n"
+    "por inspirar este nuevo amanecer."
+)
+DESCRIPTION = "Planificación de la lectura bíblica y crecimiento espiritual."

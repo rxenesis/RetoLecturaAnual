@@ -1,0 +1,6 @@
+# RetoLecturaAnual 3.0.0
+# Dependencias de ejecucion
+# Entorno validado: Python 3.15.2
+
+Pillow==13.0.0
+reportlab==5.1.3

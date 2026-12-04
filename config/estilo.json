@@ -1,0 +1,58 @@
+{
+  "ancho": 1920,
+  "alto": 1357,
+  "titulo": "RETO DE LECTURA BÍBLICA",
+  "pie": "RETO LECTURA ANUAL",
+  "colores": {
+    "encabezado": "#234B75",
+    "fondo": "#FFFFFF",
+    "dias_semana": "#E6EDF5",
+    "fuera_mes": "#F1F3F5",
+    "texto": "#222D38",
+    "secundario": "#68798A",
+    "lineas": "#C6D2DF",
+    "inactivo": "#A0A8B0",
+    "blanco": "#FFFFFF"
+  },
+  "fuentes": {
+    "regular": "",
+    "negrita": ""
+  },
+  "tamano_lectura": 27,
+  "casilla": true,
+  "logo": "",
+  "margen": 38,
+  "version_visible": "REINA-VALERA 1960",
+  "encabezado": {
+    "alto": 255,
+    "congregacion": "",
+    "fondo": "",
+    "opacidad": 0.65,
+    "mostrar_logo": true,
+    "tamano_titulo": 30,
+    "tamano_mes": 90,
+    "tamano_subtitulo": 32,
+    "tamano_congregacion": 25,
+    "separacion": 14,
+    "margen_vertical": 18,
+    "logo_ancho": 220,
+    "logo_alto": 170,
+    "logo_desplazamiento_y": 0
+  },
+  "tipografia": {
+    "fecha": 28,
+    "dia_semana": 23,
+    "pie": 22
+  },
+  "seguimiento": {
+    "tamano": 22,
+    "grosor": 2,
+    "radio": 3,
+    "color": "",
+    "margen_derecho": 15,
+    "margen_superior": 12
+  },
+  "pie_config": {
+    "margen_inferior": 40
+  }
+}

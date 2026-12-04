@@ -1,0 +1,63 @@
+# ==================================================
+# RetoLecturaAnual
+# Git ignore
+# ==================================================
+
+# 01. Entornos virtuales
+/.venv/
+/.venv-*/
+/venv/
+
+# 02. Cache y compilacion de Python
+__pycache__/
+*.py[cod]
+*$py.class
+
+# 03. Archivos generados
+/output/*
+!/output/.gitkeep
+
+# 04. Respaldos e historicos
+*.bak
+*.bak_*
+
+# 05. Archivos temporales y registros
+*.tmp
+*.temp
+*.log
+
+# 06. Pruebas y herramientas de desarrollo
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+.coverage
+.coverage.*
+/htmlcov/
+
+# 07. Configuracion local de editores
+/.vscode/
+/.idea/
+
+# 08. Archivos del sistema operativo
+Thumbs.db
+Desktop.ini
+.DS_Store
+
+# 09. Variables de entorno y configuracion privada
+.env
+.env.*
+!.env.example
+
+# 10. Distribucion y empaquetado
+/build/
+/build-*/
+/dist/
+/dist-*/
+*.egg-info/
+*.spec
+
+# 11. Preferencias locales de la aplicacion
+/config/preferencias_gui.json
+
+# 12. Inventarios temporales de desarrollo
+/treeRLA-eval.txt

@@ -1,0 +1,15 @@
+{
+  "png": {
+    "dpi": 232,
+    "optimize": false
+  },
+  "webp": {
+    "quality": 90,
+    "lossless": false,
+    "method": 2
+  },
+  "pdf": {
+    "papel": "A4",
+    "margen_mm": 0
+  }
+}
