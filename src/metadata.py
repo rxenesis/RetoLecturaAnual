@@ -2,7 +2,7 @@
 APPNAME = "RetoLecturaAnual"
 VERSION = "3.0.0"
 CODENAME = "Dandelion Dawn"
-AUTHOR = "Refugio De la Torre"
+AUTHOR = "Rxenesis"
 RELEASE_DATE = "05/Diciembre/2026"
 DEDICATION = (
     "Que cada página sea una semilla, \n"
