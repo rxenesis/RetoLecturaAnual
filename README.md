@@ -1,6 +1,20 @@
-# Reto Lectura Anual
-
-**3.0.0 — Dandelion Dawn**
+<div align="center">
+  <img src="docs/images/icono.png" width="96" alt="Icono de Reto Lectura Anual">
+  <h1>Reto Lectura Anual</h1>
+  <h2><em>Dandelion Dawn</em></h2>
+  <p>Versión 3.0.0</p>
+  <p>
+    <img src="https://img.shields.io/badge/versi%C3%B3n-3.0.0-blue" alt="Versión 3.0.0">
+    <img src="https://img.shields.io/badge/Python-3.15.2-blue" alt="Python 3.15.2">
+    <img src="https://img.shields.io/badge/plataforma-Windows-blue" alt="Windows">
+    <img src="https://img.shields.io/badge/Biblia-RVR1960-green" alt="RVR1960">
+    <a href="LICENSE"><img src="https://img.shields.io/badge/licencia-GPL--3.0--or--later-green" alt="GPL v3 o posterior"></a>
+  </p>
+  <p>Generador de calendarios de lectura bíblica.</p>
+  <img src="docs/images/interfaz.webp" width="960" alt="Ventana principal con vista previa de enero de 2027, estilo olivo">
+  <p><a href="https://github.com/rxenesis/RetoLecturaAnual/releases">Descargar aplicación</a> · <a href="https://github.com/rxenesis/RetoLecturaAnual-Data">Ver planes de lectura</a></p>
+  <p><em>Desarrollado para servir.</em></p>
+</div>
 
 Generador de calendarios de lectura bíblica mensuales y anuales, con planes y estilos configurables mediante JSON. Su propósito es facilitar la planificación y el seguimiento de la lectura de las Escrituras.
 
@@ -74,6 +88,12 @@ Configuración de exportación predeterminada (`config/exportacion.json`):
 ```
 
 Una exportación anual completa genera 12 PNG, 12 WebP y un PDF de 12 páginas. Con `--zip` se añade un paquete con 25 entradas, organizadas en `png/`, `webp/` y `pdf/`. El empaquetado utiliza `ZIP_DEFLATED`.
+
+### Ejemplo de calendario generado
+
+<p align="center"><img src="docs/images/calendario-ejemplo.webp" width="850" alt="Calendario de enero de 2027, plan temático, estilo olivo"></p>
+
+*Enero de 2027 · Plan temático · Estilo olivo.*
 
 ## 7. Actualización de datos
 
@@ -183,6 +203,8 @@ RetoLecturaAnual/
 ├── requirements.txt
 ├── requirements-dev.txt
 ├── requirements-build.txt
+├── docs/
+│   └── images/  # Recursos de documentación
 ├── assets/
 │   └── icono.ico
 ├── config/
@@ -301,11 +323,13 @@ Para informar de un problema, utiliza [GitHub Issues](https://github.com/rxenesi
 
 ## 15. Autoría y licencia
 
-Desarrollado por **Xenesis**.
+<p align="center"><img src="docs/images/acerca-de.webp" width="350" alt="Diálogo Acerca de, Dandelion Dawn, versión 3.0.0"></p>
+
+Desarrollado por **Rxenesis**.
 
 *Desarrollado para servir.*
 
-Copyright © 2026 Xenesis.
+Copyright © 2026 Rxenesis.
 
 El código propio se distribuye bajo GNU General Public License, versión 3 o (a elección del destinatario) cualquier versión posterior (`GPL-3.0-or-later`), sin garantía, conforme al texto de [LICENSE](LICENSE).
 
