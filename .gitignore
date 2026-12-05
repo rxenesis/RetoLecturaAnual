@@ -61,3 +61,7 @@ Desktop.ini
 
 # 12. Inventarios temporales de desarrollo
 /treeRLA-eval.txt
+
+# 13. Paquetes de lanzamiento y pruebas autonomas
+/release-*/
+/prueba-autonoma-*/

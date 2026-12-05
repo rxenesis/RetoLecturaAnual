@@ -4,20 +4,25 @@ Este documento registra los cambios implementados y las validaciones relevantes 
 
 ## [3.0.0] — 2026-12-05 (Dandelion Dawn)
 
-Fecha oficial establecida; publicación y validación final pendientes.
+Fecha prevista de lanzamiento; publicación y validación final pendientes.
 
 - Identidad centralizada en `src/metadata.py` y diálogo Acerca de con ilustración vectorial, tema oscuro y dedicatoria.
 - Menú Ayuda y atajo Ctrl+Alt+A.
 - Separación dinámica del nombre visible y ajuste de saltos de línea de la dedicatoria.
 - Compilaciones separadas y metadatos Windows actualizados.
 - Documentación consolidada; motor y datos bíblicos conservados.
-- Apariencia del diálogo confirmada mediante captura del usuario en Windows. Compilación y sincronización desde el EXE de esta versión pendientes.
+- Apariencia del diálogo confirmada mediante captura del usuario en Windows.
+- Compilaciones Onedir y Onefile completadas con PyInstaller 6.22.3 y Python 3.15.2.
+- Regresión local: 42/42 pruebas aprobadas en 14.671 s.
+- Onefile aislado: creación de recursos locales y generación anual de 12 PNG, 12 WebP, un PDF y un ZIP; guardado y recuperación de preferencias confirmados. No se inspeccionaron individualmente los archivos.
+- Licencia del código propio definida como GPL-3.0-or-later.
+- Pendientes: funcionamiento Onedir, Windows sin Python, sincronización desde EXE y descubrimiento del plan trienal experimental; revisión de recursos de terceros y publicación.
 
 ## [2.9.1] — Candidata
 
 - Sincronización de datos desde GitHub, manifiesto SHA-256, consulta CLI y menú Datos con actualización opcional al iniciar.
 - Validación local comunicada: seis archivos sin cambios y recuperación del plan cronológico con hash coincidente.
-- Compilación Windows de 2.9.1 pendiente.
+- No se documentó una compilación independiente de 2.9.1; su integración se compiló en 3.0.0.
 
 ## [2.9.0]
 

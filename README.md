@@ -6,7 +6,8 @@ Generador de calendarios de lectura bíblica mensuales y anuales, con planes y e
 
 **Referencia bíblica:** Reina-Valera 1960.  
 **Fecha prevista de lanzamiento:** 5 de diciembre de 2026.  
-**Estado:** Release Candidate.
+**Estado:** Release Candidate; compilación y regresión completadas, validación de distribución pendiente.  
+**Licencia:** [GNU GPL v3 o posterior](LICENSE).
 
 [Versiones y descargas](https://github.com/rxenesis/RetoLecturaAnual/releases) · [Repositorio de datos](https://github.com/rxenesis/RetoLecturaAnual-Data) · [Historial de cambios](CHANGELOG.md) · [Hoja de ruta](ROADMAP.md)
 
@@ -14,7 +15,7 @@ Generador de calendarios de lectura bíblica mensuales y anuales, con planes y e
 
 - Cinco planes de lectura iniciales y cinco estilos gráficos.
 - Vista previa, zoom, progreso, preferencias persistentes y sincronización de planes desde GitHub.
-- Años normales y bisiestos; selección de bloque para el plan bienal.
+- Años normales y bisiestos; selección de bloque para planes plurianuales.
 - Calendarios con casillas de seguimiento.
 - Exportación PNG, WebP y PDF mensual o anual; empaquetado ZIP opcional.
 - Interfaz gráfica Tkinter/ttk y CLI, directorio de salida configurable y pruebas automatizadas.
@@ -34,7 +35,7 @@ Los recursos iniciales se copian junto al ejecutable cuando faltan. Las preferen
 
 ## 3. Uso de la aplicación
 
-Abre la aplicación, selecciona el plan, año, mes o generación anual, estilo y formatos de salida. Para el plan bienal, selecciona también el bloque de lectura.
+Abre la aplicación, selecciona el plan, año, mes o generación anual, estilo y formatos de salida. Para los planes plurianuales, selecciona también el bloque de lectura.
 
 Utiliza la vista previa para revisar el calendario y pulsa **Generar calendario**. Espera a que termine la generación antes de cerrar la aplicación. Al finalizar, puedes abrir el directorio de salida desde la interfaz.
 
@@ -177,6 +178,7 @@ RetoLecturaAnual/
 ├── README.md
 ├── CHANGELOG.md
 ├── ROADMAP.md
+├── LICENSE
 ├── .gitignore
 ├── requirements.txt
 ├── requirements-dev.txt
@@ -274,6 +276,8 @@ python -m pip check
 python generar.py --version
 ```
 
+Registro de V3.0.0: 42/42 pruebas aprobadas en 14.671 s, según la salida local compartida.
+
 ## 13. Compilación
 
 Con el entorno virtual activo en Windows:
@@ -285,7 +289,7 @@ python -m pip install -r requirements-build.txt
 
 También se puede seleccionar `-Modo onedir` o `-Modo onefile`.
 
-Las salidas de esta versión se crean en `dist-onedir-300/` y `dist-onefile-300/`. No se reemplazan recursos locales existentes durante la inicialización de la aplicación. La validación definitiva de los ejecutables está pendiente.
+Las salidas de esta versión se crean en `dist-onedir-300/` y `dist-onefile-300/`. No se reemplazan recursos locales existentes durante la inicialización de la aplicación. Ambas modalidades se compilaron correctamente en Windows con Python 3.15.2. La ejecución autónoma Onefile y la persistencia de preferencias fueron comprobadas en el equipo de desarrollo. Quedan pendientes la confirmación funcional Onedir, la prueba en Windows sin Python y la sincronización desde el EXE.
 
 ## 14. Documentación y soporte
 
@@ -301,5 +305,9 @@ Desarrollado por **Xenesis**.
 
 *Desarrollado para servir.*
 
-La licencia del proyecto y las condiciones de distribución de los recursos de terceros están pendientes de definición.
+Copyright © 2026 Xenesis.
+
+El código propio se distribuye bajo GNU General Public License, versión 3 o (a elección del destinatario) cualquier versión posterior (`GPL-3.0-or-later`), sin garantía, conforme al texto de [LICENSE](LICENSE).
+
+Las dependencias y los recursos de terceros conservan sus respectivas licencias. La GPL del código propio no concede derechos sobre traducciones bíblicas, fuentes u otros materiales ajenos. Antes de distribuir binarios deben revisarse sus avisos, permisos y las obligaciones de suministro del código fuente correspondiente.
 

@@ -2,7 +2,7 @@
 
 **Punto de partida:** motor 2.6.0.  
 **Fecha:** 2026-12-04.  
-**Estado:** V3.0.0 RC — Dandelion Dawn; V3.0-B1 consolidada, documentación en revisión.
+**Estado:** V3.0.0 RC — Dandelion Dawn; compilaciones y regresión completadas; cierre documental y validación de distribución.
 
 ## 1. Objetivo
 
@@ -57,10 +57,12 @@ La sustitución local de los documentos de B no ha sido comprobada independiente
 ## 7. V2.9 — Distribución (implementada; validación final pendiente)
 
 - [x] Seleccionar herramienta de empaquetado compatible con el intérprete y biblioteca gráfica elegidos.
-- [ ] Incluir recursos, fuentes autorizadas, configuraciones y planes necesarios.
-- [ ] Definir licencia y condiciones de distribución antes de publicar.
+- [x] Incluir configuraciones, planes y recursos iniciales.
+- [ ] Revisar permisos y avisos de fuentes y demás recursos de terceros.
+- [x] Definir licencia del código propio: GPL-3.0-or-later.
+- [ ] Revisar obligaciones de distribución de dependencias y código fuente correspondiente.
 - [ ] Probar el paquete en un entorno Windows limpio, sin depender del venv de desarrollo.
-- [ ] Preparar documentación de instalación y uso.
+- [x] Preparar documentación de instalación y uso.
 
 **Criterio de cierre:** versión candidata portable (onedir y onefile) que genere calendarios correctamente en el entorno objetivo.
 
@@ -97,7 +99,7 @@ La sustitución local de los documentos de B no ha sido comprobada independiente
 
 ## 11. Próxima acción
 
-Compilar V3.0.0 (V3.0-B3) y validar la distribución y la sincronización desde el EXE.
+Completar las comprobaciones pendientes de C1 y C2, revisar permisos de terceros y preparar paquetes limpios para publicación.
 
 ## 12. V2.9.1 — Distribución de datos
 
@@ -112,11 +114,19 @@ Compilar V3.0.0 (V3.0-B3) y validar la distribución y la sincronización desde 
 - [x] V3.0-A. Identidad, metadatos y diálogo Acerca de.
 - [x] V3.0-B1. Consolidación del código fuente.
 - [x] V3.0-B2. Documentación y fecha oficial de lanzamiento.
-- [ ] V3.0-B3. Compilación onedir y onefile.
-- [ ] V3.0-C1. Regresión final y validación del ejecutable autónomo en Windows limpio.
+- [x] V3.0-B3. Compilación onedir y onefile.
+- [ ] V3.0-C1. Validación final de distribución.
+  - [x] Regresión: 42/42 pruebas.
+  - [x] Onefile aislado: recursos, generación anual y preferencias.
+  - [ ] Confirmar generación Onedir.
+  - [ ] Probar en Windows sin Python.
 - [ ] V3.0-C2. Sincronización desde el EXE, recuperación de datos e incorporación de un plan nuevo.
-- [ ] V3.0-Final. Respaldo y distribución estable; definir condiciones de publicación.
+- [ ] V3.0-Final. Respaldo y distribución estable.
+  - [x] Elegir GPL-3.0-or-later para el código propio.
+  - [ ] Confirmar revisión de documentación y permisos de terceros.
+  - [ ] Preparar paquetes limpios y SHA-256.
+  - [ ] Crear etiqueta y GitHub Release.
 
 Evidencia previa: V2.9.0 generó 12 PNG desde una copia aislada del EXE en el equipo de desarrollo. V2.9.1 recuperó el plan cronológico desde GitHub con SHA-256 coincidente. Estas comprobaciones no sustituyen la validación final de V3.0.0.
 
-Fecha oficial de lanzamiento: 05/Diciembre/2026. Liberación efectiva pendiente de validación final.
+Fecha prevista de lanzamiento: 05/Diciembre/2026. Liberación efectiva pendiente de validación final.
