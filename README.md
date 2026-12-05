@@ -150,7 +150,7 @@ python generar.py --listar-estilos
 | `--estilo` | Estilo gráfico | azul |
 | `--formato` | png, webp, pdf o todos; admite varios | png |
 | `--zip` / `--no-zip` | Activar / desactivar empaquetado | Desactivado |
-| `--salida` | Directorio de salida | output/ del proyecto |
+| `--salida` | Directorio de salida | Carpeta Descargas del usuario |
 | `--listar-planes` | Listar planes | — |
 | `--listar-estilos` | Listar estilos | — |
 | `--version` | Mostrar versión | — |
@@ -250,7 +250,7 @@ RetoLecturaAnual/
 │   ├── test_motor.py
 │   ├── test_exportacion.py
 │   └── test_referencias.py
-└── output/  # Generado localmente
+└── output/  # Directorio de salida opcional
 ```
 
 ## 11. Arquitectura y API
