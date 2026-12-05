@@ -1,5 +1,6 @@
 import json
 import unittest
+from unittest.mock import patch
 from datetime import date
 from pathlib import Path
 from tempfile import TemporaryDirectory
@@ -31,3 +32,30 @@ class ConfiguracionTest(unittest.TestCase):
                     ruta.write_text(json.dumps(cfg), encoding='utf-8')
                     with self.assertRaises((ValueError, TypeError)):
                         obtener_predeterminados(ruta)
+
+    def test_salida_dinamica_y_override(self):
+        with TemporaryDirectory() as tmp:
+            ruta = Path(tmp) / 'general.json'
+            cfg = cargar_config_general()
+            cfg['predeterminados']['salida'] = None
+            ruta.write_text(json.dumps(cfg), encoding='utf-8')
+            descargas = Path(tmp) / 'Descargas redirigidas'
+            with patch('src.configuracion.obtener_directorio_descargas', return_value=descargas) as detectar:
+                self.assertEqual(obtener_predeterminados(ruta)['salida'], descargas.resolve())
+                detectar.assert_called_once()
+                detectar.reset_mock()
+                explicita = Path(tmp) / 'Personalizada'
+                self.assertEqual(obtener_predeterminados(ruta, overrides={'salida': explicita})['salida'], explicita.resolve())
+                detectar.assert_not_called()
+
+    def test_descargas_alternativa(self):
+        from src.configuracion import obtener_directorio_descargas
+        with patch('src.configuracion.sys.platform', 'linux'):
+            self.assertEqual(obtener_directorio_descargas(), Path.home() / 'Downloads')
+
+    def test_inicializacion_sin_output(self):
+        from src.inicializacion import preparar_recursos
+        with TemporaryDirectory() as tmp:
+            base = Path(tmp)
+            preparar_recursos(base=base, origen=base / 'sin_recursos')
+            self.assertEqual({p.name for p in base.iterdir()}, {'config', 'data', 'assets'})

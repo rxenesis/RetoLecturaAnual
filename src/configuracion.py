@@ -1,6 +1,8 @@
 """Configuración centralizada de RetoLecturaAnual."""
 import sys
 import json
+import ctypes
+from uuid import UUID
 from datetime import date
 from pathlib import Path
 from typing import Any
@@ -105,6 +107,34 @@ def resolver_ruta(
 
 
 
+def obtener_directorio_descargas() -> Path:
+    """Consulta Descargas en Windows; usa ~/Downloads como alternativa."""
+    if sys.platform == "win32":
+        # FOLDERID_Downloads, representado como GUID de Windows.
+        guid = (ctypes.c_ubyte * 16).from_buffer_copy(
+            UUID("374DE290-123F-4565-9164-39C4925E467B").bytes_le
+        )
+        resultado = ctypes.c_void_p()
+        try:
+            consultar = ctypes.windll.shell32.SHGetKnownFolderPath
+            liberar = ctypes.windll.ole32.CoTaskMemFree
+            consultar.argtypes = [ctypes.c_void_p, ctypes.c_uint32,
+                                   ctypes.c_void_p, ctypes.POINTER(ctypes.c_void_p)]
+            consultar.restype = ctypes.c_long
+            liberar.argtypes = [ctypes.c_void_p]
+            liberar.restype = None
+            try:
+                if consultar(ctypes.byref(guid), 0x4000, None,
+                             ctypes.byref(resultado)) == 0 and resultado.value:
+                    return Path(ctypes.wstring_at(resultado.value))
+            finally:
+                if resultado.value:
+                    liberar(resultado)
+        except (OSError, AttributeError):
+            pass
+    return Path.home() / "Downloads"
+
+
 def obtener_predeterminados(
     ruta: str | Path = ARCHIVO_GENERAL,
     *,
@@ -156,7 +186,10 @@ def obtener_predeterminados(
         raise ValueError("Configuración de formatos inválida.")
 
     valores["formatos"] = tuple(formatos)
-    valores["salida"] = resolver_ruta(valores["salida"])
+    valores["salida"] = resolver_ruta(
+        obtener_directorio_descargas()
+        if valores["salida"] is None else valores["salida"]
+    )
 
     return valores
 

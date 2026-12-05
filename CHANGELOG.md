@@ -17,6 +17,9 @@ Fecha prevista de lanzamiento; publicación y validación final pendientes.
 - Onefile aislado: creación de recursos locales y generación anual de 12 PNG, 12 WebP, un PDF y un ZIP; guardado y recuperación de preferencias confirmados. No se inspeccionaron individualmente los archivos.
 - Licencia del código propio definida como GPL-3.0-or-later.
 - Pendientes: funcionamiento Onedir, Windows sin Python, sincronización desde EXE y descubrimiento del plan trienal experimental; revisión de recursos de terceros y publicación.
+- Detección dinámica de la carpeta Descargas del usuario mediante la API nativa de Windows.
+- Conservación de las rutas personalizadas y preferencias existentes.
+- La inicialización deja de crear automáticamente el directorio output.
 
 ## [2.9.1] — Candidata
 

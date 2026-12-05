@@ -9,6 +9,6 @@
         "formatos": ["png"],
         "anual": false,
         "zip": false,
-        "salida": "output"
+        "salida": null
     }
 }

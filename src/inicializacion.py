@@ -31,5 +31,5 @@ def preparar_recursos(base=BASE, origen=None):
                             raise
                 except FileExistsError:
                     pass
-    for carpeta in ('config', 'data', 'assets', 'output'):
+    for carpeta in ('config', 'data', 'assets'):
         (base / carpeta).mkdir(parents=True, exist_ok=True)
